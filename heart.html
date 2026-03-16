@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>From My Heart</title>
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(black, #2b0036, #0b1a3a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-y: auto;
+}
+
+/* Center card */
+.card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(6px);
+    padding: 40px;
+    border-radius: 15px;
+    width: 60%;
+    color: white;
+    text-align: center;
+    box-shadow: 0 0 25px red;
+}
+
+/* Big heart decoration */
+.big-heart {
+    font-size: 80px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Back button */
+.back {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: transparent;
+    color: white;
+    border: 2px solid red;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.card p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div style="font-size:60px;">❤️</div>
+
+    <h2>From My Heart</h2>
+
+    <p>
+        I know I made a mistake.<br><br>
+
+        Maybe I can't change the past, but I can promise you something about my future.<br><br>
+
+        I don’t want perfect love.<br>
+        I want honest love.<br>
+        I want us — without ego, without lies, without fear.<br><br>
+
+        If you give me one more chance, I won’t just say sorry… I’ll prove it.<br><br>
+
+        I hurt you. And I regret it more than you know.<br><br>
+
+        This time, I’m not asking for forgiveness. I’m asking for a chance to prove I’ve changed.<br><br>
+
+        If you still see something in me, I’ll protect it like my life.<br><br>
+
+        If love deserves a second chance, I hope ours does too.<br><br>
+
+        If you walk with me again, I’ll make sure you never doubt my love.<br><br>
+
+        <strong>With love ❤️ Always yours ❤️</strong><br>
+        From my heart ❤️
+    </p>
+
+    <button onclick="goMemories()">“Before You Decide… See This” 💞</button>
+
+
+</div>
+
+
+<script>
+function goMemories() {
+    window.location.href = "memories.html";
+}
+
+</script>
+
+</body>
+</html>

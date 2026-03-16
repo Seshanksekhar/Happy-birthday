@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Our Memories 💖</title>
+
+<style>
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: Arial, sans-serif;
+}
+
+/* FIXED BLUR BACKGROUND */
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-image: url("background.jpg"); /* <-- Change this */
+    background-size: cover;
+    background-position: center;
+    filter: blur(18px);
+    transform: scale(1.1);
+    z-index: -1;
+}
+
+/* MOVING PHOTO */
+.photo-container {
+    position: absolute;
+    top: 50%;
+    left: -40%;
+    transform: translateY(-50%);
+}
+
+.photo-container img {
+    width: 420px;
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(255,0,0,0.6);
+    opacity: 1;
+    transition: opacity 0.8s ease;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="photo-container">
+    <img id="slidePhoto" src="photo1.jpg"> <!-- First photo -->
+</div>
+
+<audio id="song1">
+    <source src="song1.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="song2">
+    <source src="song2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const photos = [
+    "photo1.jpg",
+    "photo2.jpg",
+    "photo3.jpg",
+    "photo4.jpg",
+    "photo5.jpg",
+    "photo6.jpg",
+    "photo7.jpg",
+    "photo8.jpg",
+    "photo9.jpg",
+    "photo10.jpg",
+    "photo11.jpg",
+];
+
+let index = 0;
+
+const img = document.getElementById("slidePhoto");
+const container = document.querySelector(".photo-container");
+const song1 = document.getElementById("song1");
+const song2 = document.getElementById("song2");
+
+window.addEventListener("load", () => {
+
+    song1.volume = 0.5;
+    song2.volume = 0.5;
+
+    song1.play().catch(() => {
+        document.body.addEventListener("click", () => {
+            song1.play();
+        }, { once: true });
+    });
+
+});
+
+/* When first song ends, play second song */
+song1.addEventListener("ended", () => {
+    song2.play();
+});
+
+function showNextPhoto() {
+
+    // Reset to left
+    container.style.transition = "none";
+    container.style.left = "-40%";
+    img.style.opacity = "1";
+
+    setTimeout(() => {
+        // Slide to right slowly
+        container.style.transition = "8s linear";
+        container.style.left = "110%";
+    }, 100);
+
+   setTimeout(() => {
+
+    // Change image
+    index++;
+
+    if (index >= photos.length) {
+        window.location.href = "birthday.html";
+        return;
+    }
+
+    img.src = photos[index];
+
+}, 8000);;
+}
+
+showNextPhoto();
+setInterval(showNextPhoto, 8000);
+
+</script>
+
+</body>
+</html>

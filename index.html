@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sorry Heart Lamp</title>
+<style>
+body {
+    margin: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    transition: 2s;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* Full screen container */
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+/* Lamp */
+.lamp {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 150px;
+    cursor: pointer;
+    transition: 1.2s ease-in-out;
+}
+
+/* Lamp moves RIGHT when ON */
+.lamp.on {
+    transform: translateX(320px);
+}
+
+/* Heart Shape */
+.lamp:before,
+.lamp:after {
+    content: "";
+    position: absolute;
+    width: 75px;
+    height: 120px;
+    background: #0a0a0a;
+    border: 2px solid red;
+    border-radius: 75px 75px 0 0;
+}
+
+.lamp:before {
+    left: 75px;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.lamp:after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+/* Lamp stand */
+.stand {
+    position: absolute;
+    bottom: -45px;
+    left: 65px;
+    width: 20px;
+    height: 45px;
+    background: gray;
+}
+
+/* Light effect */
+.light {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,120,120,0.9), rgba(255,0,0,0.5), transparent);
+    transform: translateX(-50%);
+    opacity: 0;
+    filter: blur(10px);
+    transition: 1.5s;
+}
+
+/* Background when lamp ON */
+body.on {
+    background: linear-gradient(black, #2b0036, #0b1a3a);
+}
+
+/* Stars canvas */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 24px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* READ MY HEART BUTTON - CENTER */
+.button {
+    position: absolute;
+    top: 50%;            /* ⬅️ vertical center */
+    left: 50%;           /* ⬅️ horizontal center */
+    transform: translate(-50%, -50%); /* ⬅️ perfect center alignment */
+    padding: 12px 25px;
+    font-size: 20px;
+    background: transparent;
+    color: white;
+    border: 2px solid red;
+    border-radius: 25px;
+    cursor: pointer;
+    opacity: 0;
+    transition: 1.5s;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="switchSound" src="switch.mp3"></audio>
+
+<div class="container">
+
+<div class="lamp" id="lamp" onclick="toggleLamp()">
+    <div class="light" id="light"></div>
+    <div class="stand"></div>
+</div>
+
+<canvas class="stars" id="stars"></canvas>
+
+<button class="button" id="btn" onclick="openLetter()">Read my heart</button>
+
+</div>
+
+<script>
+let isOn = false;
+
+/* Lamp click function */
+function toggleLamp() {
+    const sound = document.getElementById("switchSound");
+    sound.currentTime = 0;
+    sound.play();
+
+    isOn = !isOn;
+
+    if (isOn) {
+        document.body.classList.add("on");
+        document.getElementById("light").style.opacity = "1";
+        document.getElementById("lamp").classList.add("on");
+        startStars();
+        startHearts();
+
+        setTimeout(() => {
+            document.getElementById("btn").style.opacity = "1";
+        }, 1200);
+    } else {
+        document.body.classList.remove("on");
+        document.getElementById("light").style.opacity = "0";
+        document.getElementById("lamp").classList.remove("on");
+        document.getElementById("btn").style.opacity = "0";
+    }
+}
+
+/* Stars animation */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+function createStars() {
+    stars = [];
+    for (let i = 0; i < 180; i++) {  // ⬅️ MORE STARS NOW
+        stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.2,
+            speed: Math.random() * 0.6
+        });
+    }
+}
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "white";
+
+    stars.forEach(s => {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        s.y += s.speed;
+        if (s.y > canvas.height) s.y = 0;
+    });
+
+    if (isOn) requestAnimationFrame(drawStars);
+}
+
+function startStars() {
+    createStars();
+    drawStars();
+}
+
+/* Floating hearts */
+function startHearts() {
+    setInterval(() => {
+        if (!isOn) return;
+
+        const heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 350);
+}
+
+function openLetter() {
+    window.location.href = "letter.html";
+}
+</script>
+
+</body>
+</html>

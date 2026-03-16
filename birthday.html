@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>One More Thing...</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff4e50,#f9d423);
+font-family:Arial;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* floating hearts background */
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+opacity:0.15;
+animation:movebg 30s linear infinite;
+}
+
+@keyframes movebg{
+0%{transform:translate(0,0)}
+100%{transform:translate(-200px,-200px)}
+}
+
+.card{
+background:rgba(0,0,0,0.4);
+padding:40px;
+border-radius:20px;
+width:70%;
+backdrop-filter:blur(10px);
+box-shadow:0 0 30px rgba(0,0,0,0.5);
+}
+
+h1{
+font-size:36px;
+margin-bottom:10px;
+}
+
+.message{
+font-size:18px;
+line-height:1.8;
+margin-top:20px;
+}
+
+.buttons{
+margin-top:40px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+margin:10px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.yes{
+background:#ff4e50;
+color:white;
+}
+
+.no{
+background:#333;
+color:white;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Before You Say anything...</h1>
+
+<div class="message">
+
+there’s one thing I wanted to tell you.
+
+March 19.
+
+The day someone special came into this world.
+
+Happy Birthday.
+
+I truly hope this year brings you
+peace, happiness, and countless reasons to smile.
+
+Even though things between us changed,
+the memories we shared still mean a lot to me.
+
+I know I made mistakes.
+And I’m not here to force anything.
+
+But if there is even a small space in your heart
+to try again, I promise I’ll treat it with more care,
+more honesty, and more respect than before.
+
+And if your answer is no,
+I’ll still wish you the happiest life ahead.
+
+So tell me honestly…
+from your heart.
+
+</div>
+
+<h2>Can we try again?</h2>
+
+<div class="buttons">
+
+<button class="yes" onclick="yesAnswer()">Yes ❤️</button>
+
+<button class="no" onclick="noAnswer()">No 😅</button>
+
+</div>
+
+</div>
+
+<script>
+
+function yesAnswer(){
+alert("You just made my day ❤️");
+}
+
+
+function noAnswer(){
+    alert("That's okay.\n\nI respect your feelings.\n\nI'm a die-hard Fan Of PSPK & VK ,\nso giving up isn't really in my nature.\n\nBut more importantly,\nI'll always wish the best for you.");
+}
+
+</script>
+
+</body>
+</html>
